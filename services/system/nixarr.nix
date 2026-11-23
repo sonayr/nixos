@@ -19,6 +19,10 @@
     prowlarr.enable = true;
     jellyseerr.enable = true;
     bazarr.enable = true;
+    whisparr = {
+      enable = true;
+      openFirewall = true;
+    };
   };
 
   # Fix for Jellyfin "invalid language tag" error in admin dashboard
@@ -69,8 +73,8 @@
     port = 8191;
   };
 
-  # 8191 for FlareSolverr, 8096 for Jellyfin, 8989 for Sonarr
-  networking.firewall.allowedTCPPorts = [ 8191 8096 8989 ];
+  # 8191 for FlareSolverr, 8096 for Jellyfin, 8989 for Sonarr, 9696 for Prowlarr, 6969 for Whisparr
+  networking.firewall.allowedTCPPorts = [ 8191 8096 8989 9696 6969 ];
 
   # 1900, 7359 for Jellyfin DLNA and discovery
   networking.firewall.allowedUDPPorts = [ 1900 7359 ];
