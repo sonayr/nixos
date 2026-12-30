@@ -7,6 +7,7 @@ This repository contains my declarative [NixOS](https://nixos.org/) system confi
 This repository currently defines two main system configurations:
 
 *   **`laptop`**: Personal workstation/laptop configuration. Uses `home-manager` for user-specific environment and dotfiles management.
+*   **`mac`**: Apple Silicon (Asahi Linux) workstation running Hyprland with `ALT` as the modifier key.
 *   **`server`**: Home server configuration. Runs various self-hosted services (e.g. Home Assistant, Frigate, Mosquitto) and a media server stack.
 
 ## ✨ Key Features & Integrations
@@ -24,6 +25,7 @@ This repository currently defines two main system configurations:
 *   `flake.nix` & `flake.lock`: The core flake entry point, tracking exact versions of all dependencies (inputs).
 *   `hosts/`: Machine-specific hardware configurations and system-level setups.
     *   `laptop/`: System definitions for the laptop.
+    *   `mac/`: Apple Silicon Mac system and Hyprland definitions.
     *   `server/`: Headless system definitions and server-specific roles.
 *   `packages/`: Custom package derivations (e.g. `cloudflared`, `tod`, `todoist-menu`).
 *   `home-manager/`: Contains user-scoped configurations, categorized into `apps`, `dotfiles`, and the central `home.nix`.

@@ -5,7 +5,7 @@
     enable = true;
     configType = "hyprlang";
     settings = {
-      "$mod" = "SUPER";
+      "$mod" = "ALT";
       "$terminal" = "ghostty";
       "$browser" = "brave";
       "$menu" = "wofi-run todoist todoist-menu";
@@ -17,11 +17,20 @@
         ",preferred,auto,1"
       ];
 
+      cursor = {
+        no_hardware_cursors = true;
+        enable_hyprcursor = false;
+      };
+
       env = [
-        "XCURSOR_SIZE,32"
+        "XCURSOR_THEME,Bibata-Modern-Classic"
+        "XCURSOR_SIZE,24"
+        "HYPRCURSOR_THEME,Bibata-Modern-Classic"
+        "HYPRCURSOR_SIZE,24"
       ];
 
       exec-once = [
+        "hyprctl setcursor Bibata-Modern-Classic 24"
         "uwsm app -- hyprpaper"
         "uwsm app -- mako"
         "uwsm app ags run"
@@ -91,6 +100,9 @@
         ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
         ", XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
         ", XF86AudioMute,        exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+
+        ## DICTATION
+        ", F5,                   exec, dictate-toggle"
       ];
 
       binde = [
@@ -116,16 +128,16 @@
       listener = [
         {
           timeout = 300;
-          on-timeout = "${pkgs.hyprlock}/bin/hyprlock";
+          on-timeout = "grep -sq 1 /sys/class/power_supply/*/online || ${pkgs.hyprlock}/bin/hyprlock";
         }
         {
           timeout = 330;
-          on-timeout = "hyprctl dispatch dpms off";
+          on-timeout = "grep -sq 1 /sys/class/power_supply/*/online || hyprctl dispatch dpms off";
           on-resume = "hyprctl dispatch dpms on";
         }
         {
           timeout = 600;
-          on-timeout = "systemctl suspend";
+          on-timeout = "grep -sq 1 /sys/class/power_supply/*/online || systemctl suspend";
         }
       ];
     };
